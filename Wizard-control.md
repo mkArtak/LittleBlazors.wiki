@@ -76,6 +76,28 @@ While access to the `StateManager` is available, there is even more simpler way 
 
 This will result in the text entered in the CustomPage to be stored in the state container with the `Text` key, so that other pages can retrieve it with the same key. If, however, you would like to store the value with a custom key, the `Staate` attribute accepts an optional `key` parameter, which can be used as follows: `[State("customKey")]`.
 
+## Completion
+By default, the Wizard control supports simple navigation between pages. If the user wants to run some action after the user goes through all the pages they can do so by setting the `SupportCompletion` flag. By doing so two things happen:
+- the Wizard shows a `Finish` button when the user gets to the last page of it
+- the Wizard fires `OnComplete` even when the `Finish` button is clicked
+
+The below example demonstrates how to register an `OnComplete` handler:
+
+```razor
+<Wizard SupportCompletion="true" OnComplete="OnWizardCompleted">
+  // pages go here
+</Wizard>
+
+@code {
+  private Task OnWizardCompleted(IWizardStateManager stateManager)
+  {
+    // code to handle final action
+  }
+}
+```
+
+The `OnComplete` event handler gives the developer access to the `stateManager` of the wizard, where pages have stored any information, so that the developer can act according to the user input.
+
 ## Appearance / Styling
 While out-of the box the wizard has no defined styles, it is fully customizable.
 The internal layout of the Wizard control is as follows:
