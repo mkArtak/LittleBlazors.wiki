@@ -16,6 +16,66 @@ To simplest way to create a wizard, is to use the `WizardPage` control for each 
 </Wizard>
 ```
 
+## Wizard Pages
+The `WizardPage` control can be used for simple pages, where the component which hosts the wizard will be responsible for all the actions happening on each page. This is fine in situations, when there are very little content on each page.
+In some situations, however, there is a need to have more complex pages, where it's desirable to turn the page into a separate control.
+To use a separate component as a page, it should inherit the `WizardPage` component and follow the below rendering pattern:
+
+```razor
+@using LittleBlazors.Components.Wizard
+@inherits WizardPage
+
+@if (this.PageIsActive)
+{
+  // all page content should go here
+}
+
+@code {
+  
+}
+```
+
+Assuming the above component is named `CustomPage`, it can be used in a wizard as follows:
+
+```razor
+<Wizard>
+  <WizardPage>
+    <div>This form is going to introduce you to the custom page.</div>
+  </WizardPage>
+  <CustomPage />
+</Wizard>
+```
+
+### State Management
+Each WizardPage has access to a `StateManager` property, which is used to pass and retrieve state to/from other pages.
+The StateManager is of [IWizardStateManager](https://raw.githubusercontent.com/mkArtak/LittleBlazors/master/src/LittleBlazors.Components.Wizard/IWizardStateManager.cs)
+type which defines two simple methods:
+
+| Method | Description |
+| --- | --- |
+| Set | Stores a value in the state container with a given key |
+| TryGet | Tries to retrieve a value from the state container with a given key. If the value is found, it's returned through an `out` parameter and the method returns `true`. Otherwise, the method returns `false` |
+
+While access to the `StateManager` is available, there is even more simpler way to store and retrieve state. If the data to be stored is in a property of the custom page, then the simply applying `[State]` attribute to the property will make sure the state is stored when navigating away from the page. In the following example the CustomPage defines a `Text` property so the Wizard can use it on the next page:
+
+```razor
+@using LittleBlazors.Components.Wizard
+@inherits WizardPage
+
+@if (this.PageIsActive)
+{
+  // all page content should go here
+  <input @bind="Text" />
+}
+
+@code {
+  [State]
+  private string Text { get; set; }
+}
+```
+
+This will result in the text entered in the CustomPage to be stored in the state container with the `Text` key, so that other pages can retrieve it with the same key. If, however, you would like to store the value with a custom key, the `Staate` attribute accepts an optional `key` parameter, which can be used as follows: `[State("customKey")]`.
+
 ## Appearance / Styling
 While out-of the box the wizard has no defined styles, it is fully customizable.
 The internal layout of the Wizard control is as follows:
