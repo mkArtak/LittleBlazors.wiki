@@ -46,7 +46,12 @@ Assuming the above component is named `CustomPage`, it can be used in a wizard a
 </Wizard>
 ```
 
-### State Management
+## Navigation
+Transitions from one Wizard Page to another are referred to as `navigation`. Custom WizardPages can handle navigation events by overriding `OnNavigatedTo` and/or `OnNavigatingAway` methods.
+
+In some situations, developers may need to initiate navigation from within a wizard page. For these situations, they can use the `NavigateBack` and `NavigateForward` methods on the `Wizard` property each pages has access to. This will result in the same experience as clicking the `Back` and `Next` buttons respectively.
+
+## State Management
 Each WizardPage has access to a `StateManager` property, which is used to pass and retrieve state to/from other pages.
 The StateManager is of [IWizardStateManager](https://raw.githubusercontent.com/mkArtak/LittleBlazors/master/src/LittleBlazors.Components.Wizard/IWizardStateManager.cs)
 type which defines two simple methods:
