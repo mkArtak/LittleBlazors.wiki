@@ -112,22 +112,18 @@ The internal layout of the Wizard control is as follows:
   // pages render here
 </div>
 <div class="@FooterContainerClassName">
-  <button class="@BackButtonClassName">@BackButtonTitle</button>
-  <button class="@NextButtonClassName">@NextButtonTitle</button>
-  <button class="@FinishButtonClassName">@FinishButtonTitle</button>
+  <button style="BackButtonStyle">Back</button>
+  <button style="NextButtonStyle">Next</button>
+  <button style="FinishButtonStyle">Finish</button>
 </div>
 ```
 
-As shown above, all the CSS class names and button titles are configurable.
+As shown above, each button has a style property fully controlling its appearance and visibility.
+The following table details the settings controllable through a `ButtonStyle` type.
 
 ### Styling reference
 | Setting | Required | Default value | Description |
 | --- | --- | --- | --- |
-| WizardPageContainerClassName | no | null | Specifies the CSS class name of the `div` container where pages are rendered |
-| FooterContainerClassName | no | null | Specifies the CSS class name of the `div` container where the navigation buttons are rendered |
-| BackButtonClassName | no | null | Specifies the CSS class to apply to the backward navigation button |
-| NextButtonClassName | no | null | Specifies the CSS class to apply to the forward navigation button |
-| FinishButtonClassName | no | null | Specifies the CSS class to apply to the wizard completion button. Note, this setting is applicable only if the wizard supports completion |
-| BackButtonTitle | no | Back | Specifies the label of the backward navigation button |
-| NextButtonTitle | no | Next | Specifies the label of the forward navigation button |
-| FinishButtonTitle | no | Finish | Specifies the label of the wizard completion button |
+| CssClassName | no | null | Specifies the CSS class name to apply to the button, which the style is applied to|
+| Title | no | null | Specifies the title of the button, which the style is applied to|
+| Visibility | no | true | Specifies whether the visibility of the button, which the style is applied to. The Wizard control controls the rendering of the each element depending on this value.|
