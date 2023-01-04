@@ -22,10 +22,10 @@ In some situations, however, there is a need to have more complex pages, where i
 To use a separate component as a page, it should inherit the `WizardPage` component and follow the below rendering pattern:
 
 ```razor
-@using LittleBlazors.Components.Wizard
+@using LittleBlazors.Components.Wizards
 @inherits WizardPage
 
-@if (this.PageIsActive)
+@if (this.IsPageActive)
 {
   // all page content should go here
 }
